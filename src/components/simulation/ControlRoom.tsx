@@ -2,12 +2,14 @@
 
 import { AgentBoard } from '@/components/control-room/AgentBoard';
 import { DecisionFeed } from '@/components/control-room/DecisionFeed';
-import { MetricsPanel } from '@/components/control-room/MetricsPanel';
 import { Brain } from 'lucide-react';
 import { useSimulation } from '@/store/simulation';
 
 export function ControlRoom() {
-    const { currentScreen } = useSimulation();
+    const { currentScreen, selectedPath } = useSimulation();
+
+    // Calculate total steps based on path
+    const totalSteps = selectedPath === 'curated' ? 8 : (selectedPath === 'custom' ? 10 : 7);
 
     return (
         <>
@@ -31,21 +33,18 @@ export function ControlRoom() {
                         <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
                         <span className="text-[10px] text-slate-400 font-mono">Online</span>
                         <span className="text-[9px] text-slate-600">•</span>
-                        <span className="text-[10px] text-slate-400 font-mono">Step {currentScreen + 1}/7</span>
+                        <span className="text-[10px] text-slate-400 font-mono">Step {currentScreen + 1}/{totalSteps}</span>
                     </div>
                 </div>
             </div>
 
-            {/* Content Grid */}
+            {/* Content Grid - Just Agent Board and Decision Feed */}
             <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-4 no-scrollbar">
                 {/* Agent Board */}
                 <AgentBoard />
 
-                {/* Metrics Panel */}
-                <MetricsPanel />
-
                 {/* Decision Feed */}
-                <div className="h-[300px]">
+                <div className="flex-1 min-h-[350px]">
                     <DecisionFeed />
                 </div>
             </div>

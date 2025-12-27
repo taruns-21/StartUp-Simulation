@@ -22,16 +22,16 @@ export function AICompanion({ step }: AICompanionProps) {
     const [showTooltip, setShowTooltip] = useState(false);
 
     return (
-        <div className="absolute bottom-6 right-4 z-40">
+        <div className="absolute bottom-3 right-3 z-40">
             <div className="relative">
-                {/* Floating Button */}
+                {/* Floating Button - smaller size */}
                 <motion.button
-                    className="relative w-12 h-12 rounded-full flex items-center justify-center shadow-lg"
+                    className="relative w-9 h-9 rounded-full flex items-center justify-center shadow-lg"
                     style={{
                         background: "rgba(30, 41, 59, 0.9)",
                         backdropFilter: "blur(10px)",
                         border: "1px solid rgba(99, 102, 241, 0.4)",
-                        boxShadow: "0 10px 30px rgba(99, 102, 241, 0.25)"
+                        boxShadow: "0 6px 20px rgba(99, 102, 241, 0.25)"
                     }}
                     onMouseEnter={() => setShowTooltip(true)}
                     onMouseLeave={() => setShowTooltip(false)}
@@ -42,11 +42,11 @@ export function AICompanion({ step }: AICompanionProps) {
                     {/* Ping animation */}
                     <div className="absolute inset-0 bg-indigo-500 rounded-full animate-ping opacity-10" />
 
-                    {/* Icon */}
-                    <Sparkles className="w-5 h-5 text-indigo-400" />
+                    {/* Icon - smaller */}
+                    <Sparkles className="w-4 h-4 text-indigo-400" />
 
-                    {/* Status dot */}
-                    <div className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-slate-900" />
+                    {/* Status dot - smaller */}
+                    <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-slate-900" />
                 </motion.button>
 
                 {/* Tooltip */}
